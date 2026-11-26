@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "profile": "decode",
+    "started": "2026-11-26T12:09:06",
+    "note": "Timings are machine-dependent; all other values are not.",
+    "runtime_s": 70.6
+  },
+  "machine": {
+    "label": "laptop i7-12700H",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.12.10",
+    "single_threaded_build": "rayon 1 thread + blst feature no-threads"
+  },
+  "config": {
+    "output": "results-decode.json",
+    "run": {
+      "attacks": false,
+      "a1_dynamic": false,
+      "corruption_grid": false,
+      "weight_timing": false,
+      "fault_handling": false,
+      "rust_handoff": false,
+      "rust_sweep": false,
+      "rust_baseline": false,
+      "rust_issuance": false,
+      "rust_revocation": false,
+      "two_handoffs": false,
+      "ledger_load": false,
+      "rust_g2_handoff": false,
+      "rust_forced_load": false,
+      "rust_decode": true
+    },
+    "rust_decode": {
+      "n": 20,
+      "t": 7,
+      "gamma": 100000,
+      "points": 100000,
+      "reps": 10
+    },
+    "cargo_target_dir": null
+  },
+  "decode": {
+    "args": [
+      20,
+      7,
+      100000,
+      100000,
+      10
+    ],
+    "result": {
+      "N": 20,
+      "t": 7,
+      "Gamma": 100000,
+      "points": 100000,
+      "reps": 10,
+      "checked_us_per_point": 44.978,
+      "checked_us_sd": 0.188,
+      "unchecked_us_per_point": 10.999,
+      "unchecked_us_sd": 0.063,
+      "member_audit_points": 1900000,
+      "member_audit_checked_s": 85.46,
+      "joining_old_keys_points": 2000000,
+      "joining_old_keys_checked_s": 89.96,
+      "forced_availability_points": 14000000,
+      "forced_availability_checked_s": 629.7,
+      "baseline_receiver_points": 4200000,
+      "baseline_receiver_checked_s": 188.91,
+      "decode_ok": true
+    },
+    "all_checks_pass": true
+  },
+  "paper_numbers": {
+    "decode_single_threaded": {
+      "checked_us_per_point": 44.978,
+      "unchecked_us_per_point": 10.999,
+      "member_audit_checked_s": 85.46,
+      "joining_old_keys_checked_s": 89.96,
+      "forced_availability_checked_s": 629.7,
+      "baseline_receiver_checked_s": 188.91
+    }
+  }
+}

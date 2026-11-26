@@ -14,23 +14,67 @@ import platform
 import sys
 import time
 
-from verihand import a1_dynamic, attacks, fault_handling, grid, rust_bench, stats, weights
+from verihand import (a1_dynamic, attacks, fault_handling, grid, ledger_load, multi_handoff,
+                      rust_bench, stats, weights)
 
 # ----------------------------------------------------------------------------------
 # CONFIG: the only part you need to change.
 # ----------------------------------------------------------------------------------
-PROFILE = "paper"          # "paper": all experiments of the paper; "table4": only the
+PROFILE = "decode"         # "decode": only the point-decoding measurement added in v1.4 (run this one);
+                           # "extra": the experiments added in v1.3;
+                           # "paper": all experiments of the paper; "table4": only the
                            # single-threaded comparison of Table II; "python": only the
                            # untimed simulations; "quick": smoke test
+MACHINE_LABEL = "laptop i7-12700H"   # written into the JSON; change if you use another machine
+
+EXTRA = {   # experiments added in v1.3 (reviewer requests); used by "extra", "paper", "quick"
+    "two_handoffs": {"configs": [[5, 3], [20, 7]], "gamma": 8, "random_runs": 50,
+                     "seed": 20261120},
+    "ledger_load": {"cases": [[20, 7, 1000], [20, 7, 10000], [20, 7, 100000]],
+                    "throughputs_MBps": [1, 10, 100]},
+    "rust_g2_handoff": {"n": 20, "t": 7, "gammas": [1], "reps": 10},
+    "rust_forced_load": {"n": 20, "t": 7, "gammas": [1000, 10000, 100000], "samples": 20},
+}
+EXTRA_QUICK = {
+    "two_handoffs": {"configs": [[5, 3]], "gamma": 3, "random_runs": 5, "seed": 20261120},
+    "ledger_load": {"cases": [[20, 7, 100000]], "throughputs_MBps": [10]},
+    "rust_g2_handoff": {"n": 20, "t": 7, "gammas": [1], "reps": 2},
+    "rust_forced_load": {"n": 20, "t": 7, "gammas": [1000], "samples": 2},
+}
+DECODE = {"rust_decode": {"n": 20, "t": 7, "gamma": 100000, "points": 100000, "reps": 10}}
+DECODE_QUICK = {"rust_decode": {"n": 20, "t": 7, "gamma": 100000, "points": 2000, "reps": 2}}
+EXTRA_RUN = {"two_handoffs": True, "ledger_load": True, "rust_g2_handoff": True,
+             "rust_forced_load": True}
+EXTRA_OFF = {k: False for k in EXTRA_RUN}
 
 PROFILES = {
+    "decode": {
+        "output": "results-decode.json",
+        "run": {"attacks": False, "a1_dynamic": False, "corruption_grid": False,
+                "weight_timing": False, "fault_handling": False, "rust_handoff": False,
+                "rust_sweep": False, "rust_baseline": False, "rust_issuance": False,
+                "rust_revocation": False, **EXTRA_OFF, "rust_decode": True},
+        **DECODE,
+        "cargo_target_dir": None,
+    },
+    "extra": {
+        "output": "results-extra.json",
+        "run": {"attacks": False, "a1_dynamic": False, "corruption_grid": False,
+                "weight_timing": False, "fault_handling": False, "rust_handoff": False,
+                "rust_sweep": False, "rust_baseline": False, "rust_issuance": False,
+                "rust_revocation": False, **EXTRA_RUN},
+        **EXTRA,
+        "cargo_target_dir": None,
+    },
     "paper": {
         "output": "results.json",
         "run": {                            # switch individual experiments on or off
             "attacks": True, "a1_dynamic": True, "corruption_grid": True, "weight_timing": True,
             "fault_handling": True, "rust_handoff": True, "rust_sweep": True,
             "rust_baseline": True, "rust_issuance": True, "rust_revocation": True,
+            **EXTRA_RUN, "rust_decode": True,
         },
+        **EXTRA, **DECODE,
         "attacks": {"a1_num_revoked": 3, "n": 20, "t": 7, "gamma": 1000},
         "a1_dynamic": {"n": 20, "t": 7, "gamma": 1000, "joining": 8},
         "corruption_grid": {"n": 20, "t": 7, "gamma": 200},
@@ -55,6 +99,7 @@ PROFILES = {
             "attacks": False, "a1_dynamic": False, "corruption_grid": False, "weight_timing": False,
             "fault_handling": False, "rust_handoff": True, "rust_sweep": False,
             "rust_baseline": True, "rust_issuance": False, "rust_revocation": False,
+            **EXTRA_OFF,
         },
         "rust_handoff": {"n": 20, "t": 7, "gammas": [1000, 10000, 100000],
                          "reps_multithreaded": 0, "reps_single_threaded": 10,
@@ -68,6 +113,7 @@ PROFILES = {
             "attacks": True, "a1_dynamic": True, "corruption_grid": True, "weight_timing": True,
             "fault_handling": True, "rust_handoff": False, "rust_sweep": False,
             "rust_baseline": False, "rust_issuance": False, "rust_revocation": False,
+            **EXTRA_OFF,
         },
         "attacks": {"a1_num_revoked": 3, "n": 20, "t": 7, "gamma": 1000},
         "a1_dynamic": {"n": 20, "t": 7, "gamma": 1000, "joining": 8},
@@ -83,6 +129,7 @@ PROFILES = {
             "attacks": True, "a1_dynamic": True, "corruption_grid": True, "weight_timing": True,
             "fault_handling": True, "rust_handoff": True, "rust_sweep": True,
             "rust_baseline": True, "rust_issuance": True, "rust_revocation": True,
+            **EXTRA_RUN, "rust_decode": True,
         },
         "attacks": {"a1_num_revoked": 3, "n": 20, "t": 7, "gamma": 20},
         "a1_dynamic": {"n": 20, "t": 7, "gamma": 20, "joining": 8},
@@ -96,6 +143,7 @@ PROFILES = {
         "rust_baseline": {"n": 20, "t": 7, "gammas": [100], "reps": 2},
         "rust_issuance": {"n": 5, "t": 3, "credentials": 5},
         "rust_revocation": {"revoked": [1000]},
+        **EXTRA_QUICK, **DECODE_QUICK,
         "cargo_target_dir": None,
     },
 }
@@ -115,6 +163,10 @@ BASELINE_KEYS = ["deal_member_ms", "recv_member_ms", "derive_member_ms",
 ISSUANCE_KEYS = ["dkg_ms_total_sim", "partial_sign_ms_per_cred_all_t",
                  "partial_verify_ms_per_cred", "verify_cred_ms"]
 REVOCATION_KEYS = ["build_ms", "prove_us", "verify_us", "avg_siblings", "avg_proof_bytes"]
+G2_KEYS = ["g2_deal_member_ms", "g2_commit_ms", "g2_recv_member_ms", "g2_public_ms",
+           "g2_audit_all_ms"]
+FORCED_KEYS = ["d3_check_each_ms", "d3_total_s", "d6_check_each_ms", "d6_total_s",
+               "d8_check_each_ms", "d8_total_s"]
 
 
 def log(msg):
@@ -141,7 +193,8 @@ def main():
     res = {"meta": {"profile": ap.parse_args().profile,
                     "started": datetime.datetime.now().isoformat(timespec="seconds"),
                     "note": "Timings are machine-dependent; all other values are not."},
-           "machine": {"platform": platform.platform(), "processor": platform.processor(),
+           "machine": {"label": MACHINE_LABEL,
+                       "platform": platform.platform(), "processor": platform.processor(),
                        "cpu_count": os.cpu_count(), "python": sys.version.split()[0]},
            "config": cfg}
     run = cfg["run"]
@@ -194,6 +247,20 @@ def main():
                 "scenarios": len(comb), "all_ok": all(r["ok"] for r in comb),
                 "max_attempts": max(r["attempts"] for r in comb), "runs": comb}
 
+    # ---- v1.3: two consecutive handoffs, both instances jointly (Section VIII-D) ----
+    if run.get("two_handoffs"):
+        c = cfg["two_handoffs"]
+        log("two consecutive handoffs, G1 and G2 instances jointly")
+        runs = multi_handoff.run([tuple(x) for x in c["configs"]], c["gamma"],
+                                 c["random_runs"], c["seed"])
+        res["two_handoffs"] = {"summary": multi_handoff.summary(runs), "runs": runs}
+
+    # ---- v1.3: worst-case ledger load per deadline (supplementary Table VII) ----
+    if run.get("ledger_load"):
+        c = cfg["ledger_load"]
+        log("worst-case ledger load per deadline")
+        res["ledger_load"] = ledger_load.run([tuple(x) for x in c["cases"]], c["throughputs_MBps"])
+
     # ---- Rust measurements ----
     if any(run[k] for k in run if k.startswith("rust_")):
         log("building Rust prototype (cargo build --release)")
@@ -201,7 +268,8 @@ def main():
         # single-threaded binaries: rayon with one thread AND blst's multi-scalar
         # multiplication without its thread pool (crate feature single-thread-msm)
         st_dir = None
-        if run["rust_handoff"] or run["rust_baseline"]:
+        if run["rust_handoff"] or run["rust_baseline"] or run.get("rust_g2_handoff") \
+                or run.get("rust_forced_load") or run.get("rust_decode"):
             log("building single-threaded Rust binaries (--features single-thread-msm)")
             st_dir = rust_bench.build(cfg["cargo_target_dir"], single_thread_msm=True)
         res["machine"]["single_threaded_build"] = "rayon 1 thread + blst feature no-threads"
@@ -232,6 +300,27 @@ def main():
                 log(f"per-secret baseline Gamma={g}")
                 res["per_secret_baseline"].append(
                     repeated(st_dir, "baseline", [c["n"], c["t"], g], c["reps"], BASELINE_KEYS))
+        if run.get("rust_g2_handoff"):
+            c = cfg["rust_g2_handoff"]
+            res["g2_handoff"] = []
+            for g in c["gammas"]:
+                log(f"G2 handoff of sk_C, Gamma={g} (single-threaded)")
+                res["g2_handoff"].append(repeated(st_dir, "g2_handoff", [c["n"], c["t"], g, 1],
+                                                  c["reps"], G2_KEYS))
+        if run.get("rust_forced_load"):
+            c = cfg["rust_forced_load"]
+            res["forced_load"] = []
+            for g in c["gammas"]:
+                log(f"worst-case forced publications, Gamma={g} (single-threaded)")
+                r_ = rust_bench.run(st_dir, "forced_load", c["n"], c["t"], g, c["samples"])
+                res["forced_load"].append({"args": [c["n"], c["t"], g, c["samples"]], "result": r_,
+                                           "all_checks_pass": stats.all_flags([r_])})
+        if run.get("rust_decode"):
+            c = cfg["rust_decode"]
+            log(f"decoding and subgroup checks of {c['points']} G1 points (single-threaded)")
+            r_ = rust_bench.run(st_dir, "decode_bench", c["n"], c["t"], c["gamma"], c["points"], c["reps"])
+            res["decode"] = {"args": [c["n"], c["t"], c["gamma"], c["points"], c["reps"]],
+                             "result": r_, "all_checks_pass": stats.all_flags([r_])}
         if run["rust_issuance"]:
             c = cfg["rust_issuance"]
             log("issuance, LA-FS")
@@ -280,6 +369,28 @@ def derived_numbers(res):
                 "worst_case_receiver_total_s": m["worst_recv_ms_total"]["mean"] / 1e3,
                 "worst_case_public_total_s": m["worst_public_ms_total"]["mean"] / 1e3,
             }
+    if "two_handoffs" in res:
+        out["two_handoffs"] = res["two_handoffs"]["summary"]
+    for e in res.get("g2_handoff", []):
+        m = e["summary"]
+        out[f"g2_handoff_gamma_{e['args'][2]}_single_threaded_ms"] = {
+            k: m[k]["mean"] for k in G2_KEYS}
+    for e in res.get("forced_load", []):
+        out[f"forced_load_gamma_{e['args'][2]}_s"] = {
+            k: e["result"][k] for k in ("d3_total_s", "d6_total_s", "d8_total_s")}
+    if "decode" in res:
+        r_ = res["decode"]["result"]
+        out["decode_single_threaded"] = {k: r_[k] for k in (
+            "checked_us_per_point", "unchecked_us_per_point", "member_audit_checked_s",
+            "joining_old_keys_checked_s", "forced_availability_checked_s",
+            "baseline_receiver_checked_s")}
+    for c in res.get("ledger_load", []):
+        out[f"ledger_load_gamma_{c['gamma']}"] = {
+            "largest_single_deadline": c["largest_single_deadline"],
+            "largest_single_deadline_MB": c["largest_single_deadline_MB"],
+            "handoff_total_GB": c["handoff_total_GB"],
+            "fault_free_ledger_KB": c["fault_free_ledger_bytes"] / 1e3,
+            "deadline_options": c["deadline_options"]}
     st1 = {e["args"][2]: e["summary"] for e in res.get("handoff_single_threaded", [])}
     base = {e["args"][2]: e for e in res.get("per_secret_baseline", [])}
     for g in sorted(set(st1) & set(base)):

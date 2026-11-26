@@ -1,5 +1,42 @@
 # VeriHand experiments
 
+## Version 1.4: point decoding
+
+`python main.py` now runs the profile `decode`, which only measures the cost of receiving
+compressed G1 points (decompression with and without the prime-order subgroup check,
+`rust/src/bin/decode_bench.rs`, single-threaded) and writes `results-decode.json`. The
+totals scale the per-point cost to the points a member receives per handoff: the other
+members' share-key vectors, the old share keys of a joining member, the worst-case
+availability answers, and the commitments a per-secret baseline receiver gets. Earlier
+results stay valid; nothing else needs to be rerun.
+
+Run on Windows (PowerShell), from the unpacked folder:
+
+    cmd /c start /affinity 0xFFF /wait /b python main.py
+
+It takes about one to two minutes after the Rust build.
+
+## Version 1.3: experiments added
+
+`python main.py --profile extra` runs the profile `extra`, which contains only the experiments added in
+version 1.3 and writes `results-extra.json`. The earlier results stay valid; nothing else
+needs to be rerun.
+
+| Experiment | File | What it reports |
+|---|---|---|
+| two consecutive handoffs | `verihand/multi_handoff.py` | both instances (G1 user secrets, G2 committee key) run jointly with shared deadlines and disqualifications; faults in one instance only; receivers disqualified in the first handoff lose their role and their indices are refilled in the second; a restored member deals from a changed share. Checks per handoff: no honest dealer or receiver disqualified in that role, all secrets of both instances reconstruct, at most t attempts |
+| G2 handoff of sk_C | `rust/src/bin/g2_handoff.rs` | single-threaded times of dealer, receiver, public checks and full audit for the G2 instance (Gamma = 1) |
+| worst-case forced publications | `rust/src/bin/forced_load.rs` | single-threaded time for one party to check all D3 answers, D6 vectors and D8 openings of a worst-case handoff |
+| ledger load per deadline | `verihand/ledger_load.py` | bytes per deadline (Table VII), deadline spacing and waits for ledger throughputs of 1, 10 and 100 MB/s (machine-independent) |
+
+Run on Windows (PowerShell), from the unpacked folder:
+
+    cmd /c start /affinity 0xFFF /wait /b python main.py
+
+It takes about one minute after the first Rust build. Set `MACHINE_LABEL` at the top of
+`main.py` if you use a machine other than the laptop.
+
+
 All experiments of the paper run from one file, `main.py`. Edit only its CONFIG block
 (or choose a profile on the command line); every parameter and result goes to one JSON file.
 
