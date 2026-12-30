@@ -20,7 +20,8 @@ from verihand import (a1_dynamic, attacks, fault_handling, grid, ledger_load, mu
 # ----------------------------------------------------------------------------------
 # CONFIG: the only part you need to change.
 # ----------------------------------------------------------------------------------
-PROFILE = "decode"         # "decode": only the point-decoding measurement added in v1.4 (run this one);
+PROFILE = "decode"         # "decode": only the point-decoding measurement added in v1.4;
+                           # "ledger": only the machine-independent ledger-load bounds (v1.5);
                            # "extra": the experiments added in v1.3;
                            # "paper": all experiments of the paper; "table4": only the
                            # single-threaded comparison of Table II; "python": only the
@@ -47,7 +48,19 @@ EXTRA_RUN = {"two_handoffs": True, "ledger_load": True, "rust_g2_handoff": True,
              "rust_forced_load": True}
 EXTRA_OFF = {k: False for k in EXTRA_RUN}
 
+LEDGER = {"ledger_load": {"cases": [[20, 7, 1000], [20, 7, 10000], [20, 7, 100000]],
+                          "throughputs_MBps": [1, 10, 100]}}
+
 PROFILES = {
+    "ledger": {                              # machine-independent ledger-load bounds (Table VIII)
+        "output": "results-ledger.json",
+        "run": {"attacks": False, "a1_dynamic": False, "corruption_grid": False,
+                "weight_timing": False, "fault_handling": False, "rust_handoff": False,
+                "rust_sweep": False, "rust_baseline": False, "rust_issuance": False,
+                "rust_revocation": False, **EXTRA_OFF, "ledger_load": True},
+        **LEDGER,
+        "cargo_target_dir": None,
+    },
     "decode": {
         "output": "results-decode.json",
         "run": {"attacks": False, "a1_dynamic": False, "corruption_grid": False,
@@ -255,7 +268,7 @@ def main():
                                  c["random_runs"], c["seed"])
         res["two_handoffs"] = {"summary": multi_handoff.summary(runs), "runs": runs}
 
-    # ---- v1.3: worst-case ledger load per deadline (supplementary Table VII) ----
+    # ---- worst-case ledger load per deadline (supplementary Table VIII) ----
     if run.get("ledger_load"):
         c = cfg["ledger_load"]
         log("worst-case ledger load per deadline")

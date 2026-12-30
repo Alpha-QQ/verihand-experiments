@@ -1,5 +1,20 @@
 # VeriHand experiments
 
+## Version 1.5: ledger load updated
+
+`verihand/ledger_load.py` now counts the outcome tuples of the last deadline D9, the
+registration answers with the recovery key (48(n+1)+32n bytes per counted post), the
+registration posts, second-round complaints and ACC posts, the renewal posts and the
+recovery requests and cancellations per epoch. A window lasts 9 deadline spacings without
+faults and 5t+4 after t attempts, plus the time to confirm D9. These bounds are
+machine-independent, so they were computed once:
+
+    python main.py --profile ledger
+
+which writes `results-ledger.json`, stored as `results/results-ledger-2026-12-30.json`.
+It replaces the `ledger_load` block of `results/results-extra-laptop-2026-11-23.json`,
+which predates these changes. No timing needs to be rerun.
+
 ## Version 1.4: point decoding
 
 `python main.py` now runs the profile `decode`, which only measures the cost of receiving
@@ -27,7 +42,7 @@ needs to be rerun.
 | two consecutive handoffs | `verihand/multi_handoff.py` | both instances (G1 user secrets, G2 committee key) run jointly with shared deadlines and disqualifications; faults in one instance only; receivers disqualified in the first handoff lose their role and their indices are refilled in the second; a restored member deals from a changed share. Checks per handoff: no honest dealer or receiver disqualified in that role, all secrets of both instances reconstruct, at most t attempts |
 | G2 handoff of sk_C | `rust/src/bin/g2_handoff.rs` | single-threaded times of dealer, receiver, public checks and full audit for the G2 instance (Gamma = 1) |
 | worst-case forced publications | `rust/src/bin/forced_load.rs` | single-threaded time for one party to check all D3 answers, D6 vectors and D8 openings of a worst-case handoff |
-| ledger load per deadline | `verihand/ledger_load.py` | bytes per deadline (Table VII), deadline spacing and waits for ledger throughputs of 1, 10 and 100 MB/s (machine-independent) |
+| ledger load per deadline | `verihand/ledger_load.py` | bytes per deadline, deadline spacing and waits for ledger throughputs of 1, 10 and 100 MB/s (machine-independent) |
 
 Run on Windows (PowerShell), from the unpacked folder:
 
