@@ -1,10 +1,19 @@
 """Builds the Rust prototype (BLS12-381, blstrs) and runs its benchmark binaries.
 
 Each binary prints one JSON line per run; this module parses it. The binaries are
-  dpdid_plus <n> <t> <Gamma> [threads]  VeriHand handoff and DP-DID Offline baseline
+  dpdid_plus <n> <t> <Gamma> [threads] [window]  VeriHand handoff and DP-DID Offline baseline
+                                        (window: fixed-base routine, 0 = original, v1.6)
   baseline   <n> <t> <Gamma>            per-secret Feldman commitments (also derived keys)
+  baseline_w128 <n> <t> <Gamma> <weight_bits> <window> <receiver_x> [fb_samples]
+                                        v1.6: the baseline with short weights and a faster
+                                        fixed-base routine
   issuance   <n> <t> <credentials>      GJKR, threshold BLS issuance, LA-FS checks
   revocation <revoked>                  sparse-Merkle-tree revocation
+  crypto_costs <n> <t> <Gamma> <samples_small> <samples_large> <reps>
+                                        v1.8: signatures, TDH2 answers and disputes, openings,
+                                        private messages per role, recovery, tau_j
+  registration <n> <t> <Gamma_b> <reps> v1.8: one member's registration batch at full size
+  decode_full <reps> <count> [...]      v1.8: decoding timed for the full number of points
 """
 import json
 import os

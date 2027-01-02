@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "profile": "ledger",
+    "started": "2027-01-02T11:44:51",
+    "note": "Timings are machine-dependent; all other values are not.",
+    "runtime_s": 0.0
+  },
+  "machine": {
+    "label": "machine-independent bounds (no timings)"
+  },
+  "config": {
+    "output": "results-ledger.json",
+    "run": {
+      "attacks": false,
+      "a1_dynamic": false,
+      "corruption_grid": false,
+      "weight_timing": false,
+      "fault_handling": false,
+      "rust_handoff": false,
+      "rust_sweep": false,
+      "rust_baseline": false,
+      "rust_issuance": false,
+      "rust_revocation": false,
+      "two_handoffs": false,
+      "ledger_load": true,
+      "rust_g2_handoff": false,
+      "rust_forced_load": false
+    },
+    "ledger_load": {
+      "cases": [
+        [
+          20,
+          7,
+          1000
+        ],
+        [
+          20,
+          7,
+          10000
+        ],
+        [
+          20,
+          7,
+          100000
+        ]
+      ],
+      "throughputs_MBps": [
+        1,
+        10,
+        100
+      ]
+    },
+    "cargo_target_dir": null
+  },
+  "ledger_load": [
+    {
+      "n": 20,
+      "t": 7,
+      "gamma": 1000,
+      "bytes": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 6567168,
+        "D3_digest_answers_if_honest_messages_lost": 12876800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 960000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 5189184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 168000,
+        "registration_complaints_per_batch": 680000,
+        "registration_answers_per_batch": 4848000,
+        "registration_disputes_per_batch": 2240000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 40000,
+        "recovery_requests_and_cancellations_per_epoch": 152000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 6.567168,
+      "D3_if_honest_messages_lost_GB": 0.0128768,
+      "handoff_total_GB": 0.018545744,
+      "digest_pairs_formula_equals_enumeration": true,
+      "fault_free_ledger_bytes": 28592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 6.567168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.8768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.9850752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.2686592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 0.6567168,
+          "deadline_spacing_if_honest_messages_lost_s": 1.28768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.09850752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.42686592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 0.06567168,
+          "deadline_spacing_if_honest_messages_lost_s": 0.128768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.009850751999999999,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.042686592
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "t": 7,
+      "gamma": 10000,
+      "bytes": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 65319168,
+        "D3_digest_answers_if_honest_messages_lost": 128076800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 9600000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 51845184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 1680000,
+        "registration_complaints_per_batch": 6800000,
+        "registration_answers_per_batch": 48480000,
+        "registration_disputes_per_batch": 22400000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 400000,
+        "recovery_requests_and_cancellations_per_epoch": 1520000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 65.319168,
+      "D3_if_honest_messages_lost_GB": 0.1280768,
+      "handoff_total_GB": 0.184433744,
+      "digest_pairs_formula_equals_enumeration": true,
+      "fault_free_ledger_bytes": 28592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 65.319168,
+          "deadline_spacing_if_honest_messages_lost_s": 128.0768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 9.7978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 42.4574592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 6.5319168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.80768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.97978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.24574592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 0.65319168,
+          "deadline_spacing_if_honest_messages_lost_s": 1.280768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.097978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.42457459200000003
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "t": 7,
+      "gamma": 100000,
+      "bytes": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 652839168,
+        "D3_digest_answers_if_honest_messages_lost": 1280076800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 96000000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 518405184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 16800000,
+        "registration_complaints_per_batch": 68000000,
+        "registration_answers_per_batch": 484800000,
+        "registration_disputes_per_batch": 224000000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 4000000,
+        "recovery_requests_and_cancellations_per_epoch": 15200000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 652.839168,
+      "D3_if_honest_messages_lost_GB": 1.2800768,
+      "handoff_total_GB": 1.843313744,
+      "digest_pairs_formula_equals_enumeration": true,
+      "fault_free_ledger_bytes": 28592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 652.839168,
+          "deadline_spacing_if_honest_messages_lost_s": 1280.0768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 97.92587520000001,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 424.3454592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 65.2839168,
+          "deadline_spacing_if_honest_messages_lost_s": 128.00768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 9.792587520000001,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 42.43454592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 6.52839168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.800768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.979258752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.243454592
+        }
+      ]
+    }
+  ],
+  "paper_numbers": {
+    "ledger_load_gamma_1000": {
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 6.567168,
+      "D3_if_honest_messages_lost_GB": 0.0128768,
+      "handoff_total_GB": 0.018545744,
+      "bytes_or_records": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 6567168,
+        "D3_digest_answers_if_honest_messages_lost": 12876800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 960000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 5189184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 168000,
+        "registration_complaints_per_batch": 680000,
+        "registration_answers_per_batch": 4848000,
+        "registration_disputes_per_batch": 2240000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 40000,
+        "recovery_requests_and_cancellations_per_epoch": 152000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "fault_free_ledger_KB": 28.592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 6.567168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.8768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.9850752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.2686592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 0.6567168,
+          "deadline_spacing_if_honest_messages_lost_s": 1.28768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.09850752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.42686592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 0.06567168,
+          "deadline_spacing_if_honest_messages_lost_s": 0.128768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.009850751999999999,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.042686592
+        }
+      ]
+    },
+    "ledger_load_gamma_10000": {
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 65.319168,
+      "D3_if_honest_messages_lost_GB": 0.1280768,
+      "handoff_total_GB": 0.184433744,
+      "bytes_or_records": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 65319168,
+        "D3_digest_answers_if_honest_messages_lost": 128076800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 9600000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 51845184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 1680000,
+        "registration_complaints_per_batch": 6800000,
+        "registration_answers_per_batch": 48480000,
+        "registration_disputes_per_batch": 22400000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 400000,
+        "recovery_requests_and_cancellations_per_epoch": 1520000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "fault_free_ledger_KB": 28.592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 65.319168,
+          "deadline_spacing_if_honest_messages_lost_s": 128.0768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 9.7978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 42.4574592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 6.5319168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.80768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.97978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.24574592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 0.65319168,
+          "deadline_spacing_if_honest_messages_lost_s": 1.280768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.097978752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 0.42457459200000003
+        }
+      ]
+    },
+    "ledger_load_gamma_100000": {
+      "largest_single_deadline": "D3_digest_answers_once",
+      "largest_single_deadline_MB": 652.839168,
+      "D3_if_honest_messages_lost_GB": 1.2800768,
+      "handoff_total_GB": 1.843313744,
+      "bytes_or_records": {
+        "D1_digests_once": 12800,
+        "D2_digest_complaints_once_records": 400,
+        "D3_digest_answers_once": 652839168,
+        "D3_digest_answers_if_honest_messages_lost": 1280076800,
+        "D4_share_key_hashes_per_attempt": 640,
+        "D4_disputes_once": 22848,
+        "D5_availability_complaints_per_attempt_records": 800,
+        "D6_availability_answers_per_attempt": 96000000,
+        "D7_commitments_per_attempt": 2352,
+        "D8_openings_whole_handoff": 518405184,
+        "D9_outcome_tuples_once": 12800,
+        "registration_posts_per_batch": 16800000,
+        "registration_complaints_per_batch": 68000000,
+        "registration_answers_per_batch": 484800000,
+        "registration_disputes_per_batch": 224000000,
+        "acc_posts_per_batch": 640,
+        "renewal_posts_per_epoch": 4000000,
+        "recovery_requests_and_cancellations_per_epoch": 15200000,
+        "digest_complaint_pairs": 204,
+        "openings": 162
+      },
+      "fault_free_ledger_KB": 28.592,
+      "deadline_options": [
+        {
+          "theta_MB_per_s": 1,
+          "deadline_spacing_s": 652.839168,
+          "deadline_spacing_if_honest_messages_lost_s": 1280.0768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 97.92587520000001,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 424.3454592
+        },
+        {
+          "theta_MB_per_s": 10,
+          "deadline_spacing_s": 65.2839168,
+          "deadline_spacing_if_honest_messages_lost_s": 128.00768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 9.792587520000001,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 42.43454592
+        },
+        {
+          "theta_MB_per_s": 100,
+          "deadline_spacing_s": 6.52839168,
+          "deadline_spacing_if_honest_messages_lost_s": 12.800768,
+          "fault_free_deadlines": 9,
+          "fault_free_window_min": 0.979258752,
+          "worst_case_deadlines": 39,
+          "worst_case_window_min": 4.243454592
+        }
+      ]
+    }
+  }
+}

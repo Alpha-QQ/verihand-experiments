@@ -8,7 +8,11 @@
 //!   public check   g^{F_j(0)} == prod_i V_ij^{rho^i}            (constant terms)
 //!   receiver k     g^{sum_i rho^i Q_ij(x'_k)} == F_j(x'_k)       (degree / consistency)
 //!   new key check  prod_i V'_ik^{rho^i} == prod_j F_j(x'_k)^{lambda_j}
-//! Usage: dpdid_plus <N> <t> <Gamma> [threads]
+//! Usage: dpdid_plus <N> <t> <Gamma> [threads] [window]
+//!   window: 0 (default) = the original 8-bit projective fixed-base routine used for all
+//!   earlier results; c > 0 = the affine c-bit routine of fixed_base.rs (v1.6).
+
+mod fixed_base;
 
 use blstrs::{G1Projective, Scalar};
 use ff::Field;
@@ -85,6 +89,7 @@ fn powers(rho: Scalar, n: usize) -> Vec<Scalar> {
 // ---------- fixed-base exponentiation for g (8-bit windows) ----------
 struct FixedBase {
     table: Vec<Vec<G1Projective>>, // table[w][d] = d * 256^w * g
+    fast: Option<fixed_base::AffineFixedBase>, // v1.6: optional faster routine
 }
 impl FixedBase {
     fn new(g: G1Projective) -> Self {
@@ -100,9 +105,19 @@ impl FixedBase {
             table.push(row);
             base = acc; // 256 * base
         }
-        FixedBase { table }
+        FixedBase { table, fast: None }
+    }
+    /// window 0: the original routine above; window c > 0: fixed_base::AffineFixedBase.
+    fn with_window(g: G1Projective, window: usize) -> Self {
+        if window == 0 {
+            return Self::new(g);
+        }
+        FixedBase { table: Vec::new(), fast: Some(fixed_base::AffineFixedBase::new(g, window)) }
     }
     fn mul(&self, s: &Scalar) -> G1Projective {
+        if let Some(f) = &self.fast {
+            return f.mul(s);
+        }
         let b = s.to_bytes_le();
         let mut acc = G1Projective::identity();
         for (w, byte) in b.iter().enumerate() {
@@ -148,8 +163,9 @@ fn main() {
     let mut rng = ChaCha20Rng::seed_from_u64(42);
     let g = G1Projective::generator();
     let t0 = Instant::now();
-    let fb = FixedBase::new(g);
-    eprintln!("fixed-base table: {:?}", t0.elapsed());
+    let window = args.get(4).copied().unwrap_or(0);
+    let fb = FixedBase::with_window(g, window);
+    eprintln!("fixed-base table (window {window}): {:?}", t0.elapsed());
 
     let xs: Vec<Scalar> = (1..=n as u64).map(sc).collect(); // old indices
     let xs_new: Vec<Scalar> = (1..=n as u64).map(sc).collect(); // new indices (fixed points, Sec. 3.1)
@@ -356,7 +372,7 @@ fn main() {
     let recv_first = (0..n).map(|k| r1.recv_each[k] + digest_check[k].1).max().unwrap();
     let tm = Timing { deal: maxd(&deal_time), receive: recv_first, public: r1.public_time };
     println!(
-        "{{\"N\":{n},\"t\":{t},\"Gamma\":{gamma},\
+        "{{\"N\":{n},\"t\":{t},\"Gamma\":{gamma},\"fb_window\":{window},\
 \"orig_offline_member_ms\":{:.1},\"orig_handoff_recv_ms\":{:.1},\
 \"plus_deal_member_ms\":{:.1},\"plus_recv_member_ms\":{:.1},\"plus_public_ms\":{:.1},\
 \"digests_ok\":{digests_ok},\"const_ok\":{},\"recv_ok\":{},\"newv_ok\":{},\"correct\":{correct},\

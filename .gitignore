@@ -5,3 +5,6 @@ results.json
 results-quick.json
 rust/target-st/
 results-table4.json
+results-weights128-quick.json
+results-faults-quick.json
+results-faults-costs-quick.json

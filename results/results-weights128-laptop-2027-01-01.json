@@ -1,0 +1,1016 @@
+{
+  "meta": {
+    "profile": "weights128",
+    "started": "2027-01-01T20:41:06",
+    "note": "Timings are machine-dependent; all other values are not.",
+    "runtime_s": 4222.9
+  },
+  "machine": {
+    "label": "laptop i7-12700H",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.12.10",
+    "single_threaded_build": "rayon 1 thread + blst feature no-threads"
+  },
+  "config": {
+    "output": "results-weights128.json",
+    "run": {
+      "attacks": false,
+      "a1_dynamic": false,
+      "corruption_grid": false,
+      "weight_timing": false,
+      "fault_handling": false,
+      "rust_handoff": false,
+      "rust_sweep": false,
+      "rust_baseline": false,
+      "rust_issuance": false,
+      "rust_revocation": false,
+      "two_handoffs": false,
+      "ledger_load": false,
+      "rust_g2_handoff": false,
+      "rust_forced_load": false,
+      "rust_w128": true,
+      "rust_decode": true
+    },
+    "rust_w128": {
+      "n": 20,
+      "t": 7,
+      "gamma": 100000,
+      "weight_bits": 128,
+      "windows": [
+        0,
+        16
+      ],
+      "receiver_x": 20,
+      "fb_samples": 20000,
+      "reps_handoff": 3,
+      "reps_baseline": 3
+    },
+    "rust_decode": {
+      "n": 20,
+      "t": 7,
+      "gamma": 100000,
+      "points": 100000,
+      "reps": 3
+    },
+    "cargo_target_dir": null
+  },
+  "w128": {
+    "handoff": [
+      {
+        "args": [
+          20,
+          7,
+          100000,
+          1,
+          0
+        ],
+        "reps": 3,
+        "summary": {
+          "orig_offline_member_ms": {
+            "mean": 460.5,
+            "std": 3.218695387886238,
+            "rsd_pct": 0.6989566531783361,
+            "n": 3
+          },
+          "orig_handoff_recv_ms": {
+            "mean": 11.766666666666666,
+            "std": 4.517004907384242,
+            "rsd_pct": 38.38814368881793,
+            "n": 3
+          },
+          "plus_deal_member_ms": {
+            "mean": 555.0,
+            "std": 2.722131517763226,
+            "rsd_pct": 0.4904741473447254,
+            "n": 3
+          },
+          "plus_recv_member_ms": {
+            "mean": 2053.4666666666667,
+            "std": 65.11008626421354,
+            "rsd_pct": 3.170739867421606,
+            "n": 3
+          },
+          "plus_public_ms": {
+            "mean": 4702.766666666666,
+            "std": 12.60647981529112,
+            "rsd_pct": 0.26806517756124665,
+            "n": 3
+          },
+          "per_dealer_fallback_ms": {
+            "mean": 4525.900000000001,
+            "std": 121.88531494811009,
+            "rsd_pct": 2.6930624836631405,
+            "n": 3
+          },
+          "digests_ok": true,
+          "retry_commit_ms": {
+            "mean": 17.866666666666667,
+            "std": 1.1930353445448856,
+            "rsd_pct": 6.677436629915404,
+            "n": 3
+          },
+          "retry_recv_ms": {
+            "mean": 2010.2,
+            "std": 57.35058848869818,
+            "rsd_pct": 2.8529792303600723,
+            "n": 3
+          },
+          "retry_public_ms": {
+            "mean": 4659.266666666666,
+            "std": 8.981276820883277,
+            "rsd_pct": 0.1927615966936845,
+            "n": 3
+          },
+          "a2_success_of_50": {
+            "mean": 0,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "const_ok": true,
+          "recv_ok": true,
+          "newv_ok": true,
+          "correct": true,
+          "tamper_caught": true,
+          "cancel_attack_caught": true,
+          "retry_ok": true,
+          "audit_ok": true,
+          "audit_all_ms": {
+            "mean": 16932.733333333334,
+            "std": 157.09020763030819,
+            "rsd_pct": 0.9277309489133956,
+            "n": 3
+          },
+          "worst_ok": true,
+          "worst_attempts": {
+            "mean": 7,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "worst_commit_ms_total": {
+            "mean": 174.23333333333335,
+            "std": 3.707200201409866,
+            "rsd_pct": 2.127721561934111,
+            "n": 3
+          },
+          "worst_recv_ms_total": {
+            "mean": 14123.4,
+            "std": 367.9847958815689,
+            "rsd_pct": 2.605497230706267,
+            "n": 3
+          },
+          "worst_public_ms_total": {
+            "mean": 59494.5,
+            "std": 218.37873064930181,
+            "rsd_pct": 0.36705700636075905,
+            "n": 3
+          },
+          "fb_window": {
+            "mean": 0,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          }
+        },
+        "all_checks_pass": true,
+        "runs": [
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 0,
+            "orig_offline_member_ms": 461.5,
+            "orig_handoff_recv_ms": 16.9,
+            "plus_deal_member_ms": 552.1,
+            "plus_recv_member_ms": 2003.5,
+            "plus_public_ms": 4715.6,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4436.8,
+            "retry_ok": true,
+            "retry_commit_ms": 17.5,
+            "retry_recv_ms": 1944.2,
+            "retry_public_ms": 4664.2,
+            "audit_ok": true,
+            "audit_all_ms": 16751.4,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 177.8,
+            "worst_recv_ms_total": 13813.0,
+            "worst_public_ms_total": 59717.8
+          },
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 0,
+            "orig_offline_member_ms": 463.1,
+            "orig_handoff_recv_ms": 8.4,
+            "plus_deal_member_ms": 555.4,
+            "plus_recv_member_ms": 2127.1,
+            "plus_public_ms": 4690.4,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4476.1,
+            "retry_ok": true,
+            "retry_commit_ms": 19.2,
+            "retry_recv_ms": 2047.9,
+            "retry_public_ms": 4664.7,
+            "audit_ok": true,
+            "audit_all_ms": 17027.4,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 170.4,
+            "worst_recv_ms_total": 14529.9,
+            "worst_public_ms_total": 59484.3
+          },
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 0,
+            "orig_offline_member_ms": 456.9,
+            "orig_handoff_recv_ms": 10.0,
+            "plus_deal_member_ms": 557.5,
+            "plus_recv_member_ms": 2029.8,
+            "plus_public_ms": 4702.3,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4664.8,
+            "retry_ok": true,
+            "retry_commit_ms": 16.9,
+            "retry_recv_ms": 2038.5,
+            "retry_public_ms": 4648.9,
+            "audit_ok": true,
+            "audit_all_ms": 17019.4,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 174.5,
+            "worst_recv_ms_total": 14027.3,
+            "worst_public_ms_total": 59281.4
+          }
+        ]
+      },
+      {
+        "args": [
+          20,
+          7,
+          100000,
+          1,
+          16
+        ],
+        "reps": 3,
+        "summary": {
+          "orig_offline_member_ms": {
+            "mean": 458.06666666666666,
+            "std": 2.5146238950056197,
+            "rsd_pct": 0.5489646110476538,
+            "n": 3
+          },
+          "orig_handoff_recv_ms": {
+            "mean": 11.266666666666667,
+            "std": 3.25934553757857,
+            "rsd_pct": 28.929102404543517,
+            "n": 3
+          },
+          "plus_deal_member_ms": {
+            "mean": 548.9333333333333,
+            "std": 6.7987743993556,
+            "rsd_pct": 1.2385428223261357,
+            "n": 3
+          },
+          "plus_recv_member_ms": {
+            "mean": 1214.6,
+            "std": 37.59202042987316,
+            "rsd_pct": 3.095012385136931,
+            "n": 3
+          },
+          "plus_public_ms": {
+            "mean": 4695.766666666666,
+            "std": 80.15643039290953,
+            "rsd_pct": 1.7069934705637602,
+            "n": 3
+          },
+          "per_dealer_fallback_ms": {
+            "mean": 4522.266666666666,
+            "std": 82.82151491812566,
+            "rsd_pct": 1.8314159916441384,
+            "n": 3
+          },
+          "digests_ok": true,
+          "retry_commit_ms": {
+            "mean": 17.266666666666666,
+            "std": 0.0577350269189634,
+            "rsd_pct": 0.3343727427739193,
+            "n": 3
+          },
+          "retry_recv_ms": {
+            "mean": 1154.8333333333333,
+            "std": 9.400177303292397,
+            "rsd_pct": 0.813985623030082,
+            "n": 3
+          },
+          "retry_public_ms": {
+            "mean": 4616.633333333333,
+            "std": 57.9298138555035,
+            "rsd_pct": 1.254806472007094,
+            "n": 3
+          },
+          "a2_success_of_50": {
+            "mean": 0,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "const_ok": true,
+          "recv_ok": true,
+          "newv_ok": true,
+          "correct": true,
+          "tamper_caught": true,
+          "cancel_attack_caught": true,
+          "retry_ok": true,
+          "audit_ok": true,
+          "audit_all_ms": {
+            "mean": 17271.466666666667,
+            "std": 359.21456447829746,
+            "rsd_pct": 2.079815058043502,
+            "n": 3
+          },
+          "worst_ok": true,
+          "worst_attempts": {
+            "mean": 7,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "worst_commit_ms_total": {
+            "mean": 165.0,
+            "std": 6.129437168288784,
+            "rsd_pct": 3.714810405023506,
+            "n": 3
+          },
+          "worst_recv_ms_total": {
+            "mean": 8247.666666666666,
+            "std": 55.22411912682094,
+            "rsd_pct": 0.6695726362222156,
+            "n": 3
+          },
+          "worst_public_ms_total": {
+            "mean": 59666.6,
+            "std": 121.43940876008669,
+            "rsd_pct": 0.20352996275988025,
+            "n": 3
+          },
+          "fb_window": {
+            "mean": 16,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          }
+        },
+        "all_checks_pass": true,
+        "runs": [
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 16,
+            "orig_offline_member_ms": 460.9,
+            "orig_handoff_recv_ms": 10.3,
+            "plus_deal_member_ms": 543.1,
+            "plus_recv_member_ms": 1193.6,
+            "plus_public_ms": 4651.3,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4486.9,
+            "retry_ok": true,
+            "retry_commit_ms": 17.2,
+            "retry_recv_ms": 1161.6,
+            "retry_public_ms": 4640.4,
+            "audit_ok": true,
+            "audit_all_ms": 17679.5,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 170.1,
+            "worst_recv_ms_total": 8279.8,
+            "worst_public_ms_total": 59772.2
+          },
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 16,
+            "orig_offline_member_ms": 456.1,
+            "orig_handoff_recv_ms": 8.6,
+            "plus_deal_member_ms": 556.4,
+            "plus_recv_member_ms": 1258.0,
+            "plus_public_ms": 4647.7,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4616.9,
+            "retry_ok": true,
+            "retry_commit_ms": 17.3,
+            "retry_recv_ms": 1144.1,
+            "retry_public_ms": 4550.6,
+            "audit_ok": true,
+            "audit_all_ms": 17132.0,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 158.2,
+            "worst_recv_ms_total": 8279.3,
+            "worst_public_ms_total": 59693.7
+          },
+          {
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "fb_window": 16,
+            "orig_offline_member_ms": 457.2,
+            "orig_handoff_recv_ms": 14.9,
+            "plus_deal_member_ms": 547.3,
+            "plus_recv_member_ms": 1192.2,
+            "plus_public_ms": 4788.3,
+            "digests_ok": true,
+            "const_ok": true,
+            "recv_ok": true,
+            "newv_ok": true,
+            "correct": true,
+            "a2_success_of_50": 0,
+            "tamper_caught": true,
+            "cancel_attack_caught": true,
+            "per_dealer_fallback_ms": 4463.0,
+            "retry_ok": true,
+            "retry_commit_ms": 17.3,
+            "retry_recv_ms": 1158.8,
+            "retry_public_ms": 4658.9,
+            "audit_ok": true,
+            "audit_all_ms": 17002.9,
+            "worst_ok": true,
+            "worst_attempts": 7,
+            "worst_commit_ms_total": 166.7,
+            "worst_recv_ms_total": 8183.9,
+            "worst_public_ms_total": 59533.9
+          }
+        ]
+      }
+    ],
+    "baseline": [
+      {
+        "args": [
+          20,
+          7,
+          100000,
+          128,
+          0,
+          20,
+          20000
+        ],
+        "reps": 3,
+        "summary": {
+          "fb_window": {
+            "mean": 0,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "weight_bits": {
+            "mean": 128,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "receiver_x": {
+            "mean": 20,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "nbits_single": {
+            "mean": 154,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "fb_table_ms": {
+            "mean": 4.8,
+            "std": 0.10000000000000009,
+            "rsd_pct": 2.0833333333333353,
+            "n": 3
+          },
+          "fb_us_per_exp": {
+            "mean": 17.306,
+            "std": 0.8054433561709974,
+            "rsd_pct": 4.6541277948168105,
+            "n": 3
+          },
+          "fb8_us_per_exp": {
+            "mean": 17.295666666666666,
+            "std": 0.7912757631403433,
+            "rsd_pct": 4.574994294179717,
+            "n": 3
+          },
+          "fb_matches": true,
+          "deal_member_ms": {
+            "mean": 10825.166666666666,
+            "std": 362.215907068331,
+            "rsd_pct": 3.3460538596942095,
+            "n": 3
+          },
+          "recv_digests_ms": {
+            "mean": 58.53333333333333,
+            "std": 1.2096831541082687,
+            "rsd_pct": 2.0666568692054703,
+            "n": 3
+          },
+          "recv_newkeys_ms": {
+            "mean": 1918.4666666666667,
+            "std": 62.90837252173461,
+            "rsd_pct": 3.279096458373073,
+            "n": 3
+          },
+          "check_full_ms": {
+            "mean": 28483.3,
+            "std": 584.9317225112678,
+            "rsd_pct": 2.0535953436268546,
+            "n": 3
+          },
+          "check_w_single_ms": {
+            "mean": 16382.066666666668,
+            "std": 289.76549714093585,
+            "rsd_pct": 1.7687969597299638,
+            "n": 3
+          },
+          "check_w_grouped_ms": {
+            "mean": 15571.466666666667,
+            "std": 70.44645720924017,
+            "rsd_pct": 0.45240733398635213,
+            "n": 3
+          },
+          "recv_full_ms": {
+            "mean": 30460.399999999998,
+            "std": 530.6377954876573,
+            "rsd_pct": 1.7420578701778615,
+            "n": 3
+          },
+          "recv_w_single_ms": {
+            "mean": 18359.1,
+            "std": 338.2898017972154,
+            "rsd_pct": 1.8426273716969537,
+            "n": 3
+          },
+          "recv_w_grouped_ms": {
+            "mean": 17548.566666666666,
+            "std": 122.20623279249409,
+            "rsd_pct": 0.6963886858328073,
+            "n": 3
+          },
+          "digests_ok": true,
+          "ok_full": true,
+          "ok_w_single": true,
+          "ok_w_grouped": true,
+          "tamper_caught_full": true,
+          "tamper_caught_w_single": true,
+          "tamper_caught_w_grouped": true
+        },
+        "all_checks_pass": true,
+        "runs": [
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 0,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 4.8,
+            "fb_us_per_exp": 17.916,
+            "fb8_us_per_exp": 17.401,
+            "fb_matches": true,
+            "deal_member_ms": 10654.4,
+            "recv_digests_ms": 57.6,
+            "recv_newkeys_ms": 1875.7,
+            "check_full_ms": 29098.1,
+            "check_w_single_ms": 16416.8,
+            "check_w_grouped_ms": 15585.1,
+            "recv_full_ms": 31031.5,
+            "recv_w_single_ms": 18350.1,
+            "recv_w_grouped_ms": 17518.5,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          },
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 0,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 4.9,
+            "fb_us_per_exp": 16.393,
+            "fb8_us_per_exp": 16.457,
+            "fb_matches": true,
+            "deal_member_ms": 10579.9,
+            "recv_digests_ms": 59.9,
+            "recv_newkeys_ms": 1889.0,
+            "check_full_ms": 28418.1,
+            "check_w_single_ms": 16076.5,
+            "check_w_grouped_ms": 15495.2,
+            "recv_full_ms": 30367.1,
+            "recv_w_single_ms": 18025.4,
+            "recv_w_grouped_ms": 17444.2,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          },
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 0,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 4.7,
+            "fb_us_per_exp": 17.609,
+            "fb8_us_per_exp": 18.029,
+            "fb_matches": true,
+            "deal_member_ms": 11241.2,
+            "recv_digests_ms": 58.1,
+            "recv_newkeys_ms": 1990.7,
+            "check_full_ms": 27933.7,
+            "check_w_single_ms": 16652.9,
+            "check_w_grouped_ms": 15634.1,
+            "recv_full_ms": 29982.6,
+            "recv_w_single_ms": 18701.8,
+            "recv_w_grouped_ms": 17683.0,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          }
+        ]
+      },
+      {
+        "args": [
+          20,
+          7,
+          100000,
+          128,
+          16,
+          20,
+          20000
+        ],
+        "reps": 3,
+        "summary": {
+          "fb_window": {
+            "mean": 16,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "weight_bits": {
+            "mean": 128,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "receiver_x": {
+            "mean": 20,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "nbits_single": {
+            "mean": 154,
+            "std": 0.0,
+            "rsd_pct": 0.0,
+            "n": 3
+          },
+          "fb_table_ms": {
+            "mean": 2853.4,
+            "std": 32.78353245152198,
+            "rsd_pct": 1.1489287324427693,
+            "n": 3
+          },
+          "fb_us_per_exp": {
+            "mean": 8.655333333333333,
+            "std": 0.11229128787814907,
+            "rsd_pct": 1.2973652608582271,
+            "n": 3
+          },
+          "fb8_us_per_exp": {
+            "mean": 16.817,
+            "std": 0.6486455118167392,
+            "rsd_pct": 3.8570821895506877,
+            "n": 3
+          },
+          "fb_matches": true,
+          "deal_member_ms": {
+            "mean": 5859.7,
+            "std": 57.07284818545526,
+            "rsd_pct": 0.973989251761272,
+            "n": 3
+          },
+          "recv_digests_ms": {
+            "mean": 56.36666666666667,
+            "std": 0.873689494805412,
+            "rsd_pct": 1.5500109310563195,
+            "n": 3
+          },
+          "recv_newkeys_ms": {
+            "mean": 1108.6,
+            "std": 6.972087205421378,
+            "rsd_pct": 0.6289091832420511,
+            "n": 3
+          },
+          "check_full_ms": {
+            "mean": 28410.033333333333,
+            "std": 174.35106347061233,
+            "rsd_pct": 0.6136953850949805,
+            "n": 3
+          },
+          "check_w_single_ms": {
+            "mean": 16456.066666666666,
+            "std": 120.44352756928576,
+            "rsd_pct": 0.7319095748029244,
+            "n": 3
+          },
+          "check_w_grouped_ms": {
+            "mean": 15639.933333333332,
+            "std": 91.27816460322428,
+            "rsd_pct": 0.5836224660157819,
+            "n": 3
+          },
+          "recv_full_ms": {
+            "mean": 29575.0,
+            "std": 181.92514944338998,
+            "rsd_pct": 0.6151315281264244,
+            "n": 3
+          },
+          "recv_w_single_ms": {
+            "mean": 17621.1,
+            "std": 114.89442980406008,
+            "rsd_pct": 0.6520275681090288,
+            "n": 3
+          },
+          "recv_w_grouped_ms": {
+            "mean": 16804.933333333334,
+            "std": 92.61761891418436,
+            "rsd_pct": 0.551133509887083,
+            "n": 3
+          },
+          "digests_ok": true,
+          "ok_full": true,
+          "ok_w_single": true,
+          "ok_w_grouped": true,
+          "tamper_caught_full": true,
+          "tamper_caught_w_single": true,
+          "tamper_caught_w_grouped": true
+        },
+        "all_checks_pass": true,
+        "runs": [
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 16,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 2891.0,
+            "fb_us_per_exp": 8.548,
+            "fb8_us_per_exp": 17.558,
+            "fb_matches": true,
+            "deal_member_ms": 5925.6,
+            "recv_digests_ms": 56.6,
+            "recv_newkeys_ms": 1107.1,
+            "check_full_ms": 28428.7,
+            "check_w_single_ms": 16565.3,
+            "check_w_grouped_ms": 15741.4,
+            "recv_full_ms": 29592.4,
+            "recv_w_single_ms": 17729.0,
+            "recv_w_grouped_ms": 16905.1,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          },
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 16,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 2838.4,
+            "fb_us_per_exp": 8.646,
+            "fb8_us_per_exp": 16.352,
+            "fb_matches": true,
+            "deal_member_ms": 5827.2,
+            "recv_digests_ms": 55.4,
+            "recv_newkeys_ms": 1102.5,
+            "check_full_ms": 28227.1,
+            "check_w_single_ms": 16476.0,
+            "check_w_grouped_ms": 15564.5,
+            "recv_full_ms": 29385.0,
+            "recv_w_single_ms": 17634.0,
+            "recv_w_grouped_ms": 16722.4,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          },
+          {
+            "scheme": "per-secret",
+            "N": 20,
+            "t": 7,
+            "Gamma": 100000,
+            "weight_bits": 128,
+            "fb_window": 16,
+            "receiver_x": 20,
+            "nbits_single": 154,
+            "fb_table_ms": 2830.8,
+            "fb_us_per_exp": 8.772,
+            "fb8_us_per_exp": 16.541,
+            "fb_matches": true,
+            "deal_member_ms": 5826.3,
+            "recv_digests_ms": 57.1,
+            "recv_newkeys_ms": 1116.2,
+            "check_full_ms": 28574.3,
+            "check_w_single_ms": 16326.9,
+            "check_w_grouped_ms": 15613.9,
+            "recv_full_ms": 29747.6,
+            "recv_w_single_ms": 17500.3,
+            "recv_w_grouped_ms": 16787.3,
+            "digests_ok": true,
+            "ok_full": true,
+            "ok_w_single": true,
+            "ok_w_grouped": true,
+            "tamper_caught_full": true,
+            "tamper_caught_w_single": true,
+            "tamper_caught_w_grouped": true
+          }
+        ]
+      }
+    ]
+  },
+  "decode": {
+    "args": [
+      20,
+      7,
+      100000,
+      100000,
+      3
+    ],
+    "result": {
+      "N": 20,
+      "t": 7,
+      "Gamma": 100000,
+      "points": 100000,
+      "reps": 3,
+      "checked_us_per_point": 43.425,
+      "checked_us_sd": 0.1,
+      "unchecked_us_per_point": 10.618,
+      "unchecked_us_sd": 0.004,
+      "member_audit_points": 1900000,
+      "member_audit_checked_s": 82.51,
+      "joining_old_keys_points": 2000000,
+      "joining_old_keys_checked_s": 86.85,
+      "forced_availability_points": 14000000,
+      "forced_availability_checked_s": 608.0,
+      "baseline_receiver_points": 4200000,
+      "baseline_receiver_checked_s": 182.39,
+      "decode_ok": true
+    },
+    "all_checks_pass": true
+  },
+  "paper_numbers": {
+    "decode_single_threaded": {
+      "checked_us_per_point": 43.425,
+      "unchecked_us_per_point": 10.618,
+      "member_audit_checked_s": 82.51,
+      "joining_old_keys_checked_s": 86.85,
+      "forced_availability_checked_s": 608.0,
+      "baseline_receiver_checked_s": 182.39
+    },
+    "weights128": {
+      "windows": [
+        0,
+        16
+      ],
+      "window_0": {
+        "fb_us_per_exp": 17.306,
+        "fb8_us_per_exp_same_run": 17.295666666666666,
+        "verihand_deal_s": 0.555,
+        "verihand_recv_s": 2.0534666666666666,
+        "verihand_public_one_member_s": 4.702766666666666,
+        "verihand_checks_all_members_s": 16.932733333333335,
+        "verihand_member_s": 19.5412,
+        "baseline_deal_s": 10.825166666666666,
+        "baseline_recv_full_weights_s": 30.460399999999996,
+        "baseline_recv_w_single_s": 18.359099999999998,
+        "baseline_recv_w_grouped_s": 17.548566666666666,
+        "baseline_recv_short_weights_s": 17.548566666666666,
+        "baseline_member_full_weights_s": 41.28556666666666,
+        "baseline_member_short_weights_s": 28.373733333333334,
+        "ratio_member_full_weights": 2.1127446966750587,
+        "ratio_member_short_weights": 1.451995442108639,
+        "ratio_receiver_full_weights": 14.833647165768456,
+        "ratio_receiver_short_weights": 8.54582494643205,
+        "ratio_receiver_with_public_full_weights": 4.508488457572513,
+        "ratio_receiver_with_public_short_weights": 2.5973890777405555,
+        "verihand_staying_with_decoding_s": 102.05120000000001,
+        "baseline_recv_with_decoding_full_weights_s": 212.85039999999998,
+        "baseline_recv_with_decoding_short_weights_s": 199.93856666666665,
+        "ratio_with_decoding_full_weights": 2.085721676962152,
+        "ratio_with_decoding_short_weights": 1.9591985852852942
+      },
+      "window_16": {
+        "fb_us_per_exp": 8.655333333333333,
+        "fb8_us_per_exp_same_run": 16.817,
+        "verihand_deal_s": 0.5489333333333333,
+        "verihand_recv_s": 1.2146,
+        "verihand_public_one_member_s": 4.695766666666667,
+        "verihand_checks_all_members_s": 17.27146666666667,
+        "verihand_member_s": 19.035,
+        "baseline_deal_s": 5.8597,
+        "baseline_recv_full_weights_s": 29.575,
+        "baseline_recv_w_single_s": 17.6211,
+        "baseline_recv_w_grouped_s": 16.804933333333334,
+        "baseline_recv_short_weights_s": 16.804933333333334,
+        "baseline_member_full_weights_s": 35.4347,
+        "baseline_member_short_weights_s": 22.664633333333335,
+        "ratio_member_full_weights": 1.8615550302075123,
+        "ratio_member_short_weights": 1.1906820768759303,
+        "ratio_receiver_full_weights": 24.349580108677756,
+        "ratio_receiver_short_weights": 13.835775838410452,
+        "ratio_receiver_with_public_full_weights": 5.00391966657455,
+        "ratio_receiver_with_public_short_weights": 2.843297934138322,
+        "verihand_staying_with_decoding_s": 101.545,
+        "baseline_recv_with_decoding_full_weights_s": 211.96499999999997,
+        "baseline_recv_with_decoding_short_weights_s": 199.19493333333332,
+        "ratio_with_decoding_full_weights": 2.0873996750209263,
+        "ratio_with_decoding_short_weights": 1.9616419649744776
+      },
+      "ratio_member_short_weights_baseline_window_16_verihand_window_0": 1.1598383586132548
+    }
+  }
+}
